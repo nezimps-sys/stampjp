@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://nezimps-sys.github.io/stampjp/sitemap.xml
