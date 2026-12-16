@@ -745,7 +745,65 @@ footer.site nav a{color:#eef3ee;font-weight:600}
   .search-panel{border-color:var(--line)}
   .chip .mark,.badge i{color:#2e2422}
 }
+/* ---------- tree / disclosure layout ----------
+   Primary search, the rally list head and the map stay visible.
+   Secondary lists and explanations open only when wanted. */
+.tree-summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:52px;border-radius:10px}
+.tree-summary::-webkit-details-marker{display:none}
+.tree-summary:hover{color:var(--red-strong)}
+.tree-summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.tree-title{display:flex;flex:1 1 auto;align-items:center;gap:8px;min-width:0;font-weight:800;line-height:1.45}
+.record-strip .tree-title .icon{color:var(--green)}
+.tree-summary h3.tree-title{margin:0;font-size:1.02rem}
+.tree-title .icon{color:var(--red);flex:none}
+.tree-meta{margin-left:auto;color:var(--muted);font-size:.86rem;font-weight:700;line-height:1.45;text-align:right}
+.tree-chevron{flex:none;color:var(--muted);transition:transform .18s}
+details[open]>.tree-summary .tree-chevron{transform:rotate(90deg)}
+.tree-note{font-size:.84rem;color:var(--muted);margin:10px 2px 0}
+.tree-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:6px 18px;margin-top:16px}
+.tree-panel[open]{padding-bottom:18px}
+.tree-panel[open]>.tree-summary{border-bottom:1px dashed var(--line);margin-bottom:14px}
+.highlight-box{padding-top:6px;padding-bottom:6px}
+.highlight-box[open]{padding-bottom:16px}
+.highlight-box[open]>.tree-summary{border-bottom:1px dashed var(--line);margin-bottom:6px}
+.filter-details{border-top:1px dashed var(--line);margin-top:14px}
+.filter-details>.tree-summary{min-height:48px}
+.filter-details[open]>.tree-summary{border-bottom:1px dashed var(--line)}
+.near-details{border-top:1px dashed var(--line);margin-top:14px}
+.near-details>.tree-summary{min-height:48px}
+.near-details[open]>.tree-summary{border-bottom:1px dashed var(--line);margin-bottom:4px}
+.record-strip{display:block;padding-top:6px;padding-bottom:6px}
+.record-strip>.tree-summary{min-height:48px}
+.record-strip[open]>.tree-summary{border-bottom:1px dashed var(--line);margin-bottom:12px}
+.record-body{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-bottom:8px}
+.region-tree{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:2px 16px;margin:10px 0}
+.region-tree .region{margin:0}
+.region-tree[open]{padding-bottom:14px}
+.region-tree[open]>.tree-summary{border-bottom:1px dashed var(--line);margin-bottom:12px}
+.opendata.tree-details,.about-panel.tree-details{padding-top:8px;padding-bottom:8px}
+.opendata.tree-details[open],.about-panel.tree-details[open]{padding-bottom:22px}
+.opendata.tree-details[open]>.tree-summary,.about-panel.tree-details[open]>.tree-summary{border-bottom:1px dashed var(--line);margin-bottom:16px}
+.col-defs>.tree-summary{min-height:48px}
+.col-defs[open]>.tree-summary{border-bottom:1px dashed var(--line);margin-bottom:12px}
+.faq-item{padding-top:6px;padding-bottom:6px}
+.faq-item>.tree-summary{min-height:56px}
+.faq-item[open]{padding-bottom:20px}
+.faq-item[open]>.tree-summary{border-bottom:1px dashed var(--line);margin-bottom:12px}
+.faq-item .tree-title{align-items:flex-start}
+.load-more{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;margin:18px 0 4px;text-align:center}
+.load-more[hidden],.load-more [hidden]{display:none!important}
+.load-more p{margin:0;color:var(--muted);font-size:.92rem;font-weight:700}
+.load-more .btn-navy{min-width:min(100%,280px)}
+.list-overflow{display:none!important}
+@media (max-width:560px){
+  .tree-summary{gap:8px}
+  .tree-meta{font-size:.8rem;max-width:46%}
+  .tree-panel{padding-left:14px;padding-right:14px}
+  .region-tree{padding-left:14px;padding-right:14px}
+}
 @media print{
+  .tree-chevron,.load-more{display:none!important}
+  .list-overflow{display:flex!important}
   header.site,.bottom-nav,.purpose,.toolbar,.map-controls,.active-chips,.fav-btn,.detail-hint,.csv-btn,.toast,.modal-backdrop,.visited-btn,.record-strip .r-actions{display:none!important}
   body{padding-bottom:0;background:#fff}
   .card,.mem-card,.opendata,.about-panel,.faq-item{box-shadow:none;break-inside:avoid}
@@ -876,14 +934,24 @@ footer.site nav a{color:#eef3ee;font-weight:600}
       <span class="sub" id="highlightsSub">全国横断で表示中。都道府県を選ぶと、その県の企画に切り替わります</span>
     </div>
     <div class="highlight-grid">
-      <div class="highlight-box">
-        <h3><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>締切間近（30日以内）</h3>
+      <details class="highlight-box" id="soonDetails">
+        <summary class="tree-summary">
+          <h3 class="tree-title"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span>締切間近（30日以内）</span></h3>
+          <span class="tree-meta" id="soonSummaryMeta">件数を確認中</span>
+          <svg class="icon tree-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </summary>
         <ul class="highlight-list" id="soonList"></ul>
-      </div>
-      <div class="highlight-box">
-        <h3><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>新着・まもなく開始</h3>
+        <p class="tree-note" id="soonNote" hidden></p>
+      </details>
+      <details class="highlight-box" id="newDetails">
+        <summary class="tree-summary">
+          <h3 class="tree-title"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg><span>新着・まもなく開始</span></h3>
+          <span class="tree-meta" id="newSummaryMeta">件数を確認中</span>
+          <svg class="icon tree-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </summary>
         <ul class="highlight-list" id="newList"></ul>
-      </div>
+        <p class="tree-note" id="newNote" hidden></p>
+      </details>
     </div>
   </section>
 
@@ -919,6 +987,12 @@ footer.site nav a{color:#eef3ee;font-weight:600}
         </div>
       </div>
 
+      <details class="filter-details" id="filterDetails">
+        <summary class="tree-summary">
+          <span class="tree-title"><svg class="icon" aria-hidden="true"><use href="#i-filter"/></svg><span>参加方法・期間などで絞り込む</span></span>
+          <span class="tree-meta" id="filterSummaryMeta">条件は未設定</span>
+          <svg class="icon tree-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </summary>
       <div class="filter-group" role="group" aria-label="参加方法で絞り込む">
         <span>参加方法（色と文字の両方で表示）</span>
         <div class="chip-row" id="typeChips">
@@ -956,13 +1030,25 @@ footer.site nav a{color:#eef3ee;font-weight:600}
         </button>
         <p class="fav-note">「気になる」は、このページを開いている間だけ保持されます（保存されません）。</p>
       </div>
+      </details>
     </div>
 
     <div class="active-chips" id="activeChips" aria-label="適用中の絞り込み条件"></div>
 
-    <div class="record-strip" id="recordStrip" aria-label="わたしの記録"></div>
+    <details class="record-strip" id="recordStrip" aria-label="わたしの記録">
+      <summary class="tree-summary">
+        <span class="tree-title"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>わたしの記録</span></span>
+        <span class="tree-meta" id="recordSummaryMeta">回ったスポット 合計0か所</span>
+        <svg class="icon tree-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+      </summary>
+      <div class="record-body" id="recordBody"></div>
+    </details>
 
     <div class="cards" id="eventCards"></div>
+    <div class="load-more" id="eventLoadMore" hidden>
+      <p id="eventLoadMoreText" tabindex="-1"></p>
+      <button type="button" class="btn-navy" id="eventLoadMoreBtn">さらに表示</button>
+    </div>
     <div class="empty" id="eventEmpty" role="status"></div>
   </section>
 
@@ -1008,7 +1094,18 @@ footer.site nav a{color:#eef3ee;font-weight:600}
         <span class="lg"><span class="pin-dot pin-digital pin-overlap">デ</span>紫の輪＝重なりスポット</span>
       </div>
       <p class="note">ピンの位置は施設のおおよその位置です（概略）。「今開いてる」は掲載している営業・設置時間と現在時刻の照合で、定休日情報がないスポットは判定に含まれていません。時間不明のものは断定せず、その旨を表示します。出かける前に公式ページでご確認ください。</p>
-      <ul class="spot-near-list" id="nearList"></ul>
+      <details class="near-details" id="nearDetails">
+        <summary class="tree-summary">
+          <span class="tree-title"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>スポット一覧</span></span>
+          <span class="tree-meta" id="nearSummaryMeta">件数を確認中</span>
+          <svg class="icon tree-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </summary>
+        <ul class="spot-near-list" id="nearList"></ul>
+        <div class="load-more" id="nearLoadMore" hidden>
+          <p id="nearLoadMoreText" tabindex="-1"></p>
+          <button type="button" class="btn-navy" id="nearLoadMoreBtn">さらに表示</button>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -1017,10 +1114,17 @@ footer.site nav a{color:#eef3ee;font-weight:600}
       <h2 id="overlapHeading">一石二鳥スポット（重なり）</h2>
       <span class="sub">複数の企画・記念スタンプで同じ場所が対象になっているスポット</span>
     </div>
-    <p class="result-summary" id="overlapSummary" aria-live="polite"></p>
-    <div class="overlap-grid" id="overlapGrid"></div>
-    <div class="empty" id="overlapEmpty" role="status"></div>
-    <p class="note" style="margin-top:12px">重なりは、住所の一致、または施設名の一致・包含（例：「金沢駅」と「金沢駅観光案内所」）で判定しています。近くの別施設は重なりとして扱いません。対象かどうかは各企画の公式ページでもご確認ください。</p>
+    <details class="tree-panel" id="overlapDetails">
+      <summary class="tree-summary">
+        <span class="tree-title"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><span>重なっている場所一覧</span></span>
+        <span class="tree-meta" id="overlapSummaryMeta">件数を確認中</span>
+        <svg class="icon tree-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+      </summary>
+      <p class="result-summary" id="overlapSummary" aria-live="polite"></p>
+      <div class="overlap-grid" id="overlapGrid"></div>
+      <div class="empty" id="overlapEmpty" role="status"></div>
+      <p class="note" style="margin-top:12px">重なりは、住所の一致、または施設名の一致・包含（例：「金沢駅」と「金沢駅観光案内所」）で判定しています。近くの別施設は重なりとして扱いません。対象かどうかは各企画の公式ページでもご確認ください。</p>
+    </details>
   </section>
 
   <section class="block" id="prefectures" aria-labelledby="prefHeading">
@@ -1038,20 +1142,31 @@ footer.site nav a{color:#eef3ee;font-weight:600}
       <h2 id="memorialHeading">記念スタンプ一覧</h2>
       <span class="sub">期間限定企画ではなく、いつでも押せる常設スタンプの設置場所（全国・確認できたものから掲載）</span>
     </div>
-    <p class="result-summary" id="memorialSummary" aria-live="polite"></p>
-    <p class="note">印影画像は転載していません。設置場所と時間のみを掲載し、他の駅・道の駅・観光施設・郵便局（風景印）などは公式に確認できたものから順次追加します。都道府県フィルタと連動します。設置状況は変わることがあるため、出かける前に公式情報でご確認ください。キーワード検索はこの一覧にも反映されます。</p>
-    <div class="filter-group" role="group" aria-label="種別で絞り込む">
-      <span>種別</span>
-      <div class="chip-row" id="kindChips">
-        <button type="button" class="chip" data-kind="all" aria-pressed="true">すべて<span class="count" data-kind-count="all"></span></button>
-        <button type="button" class="chip" data-kind="駅" aria-pressed="false">駅<span class="count" data-kind-count="駅"></span></button>
-        <button type="button" class="chip" data-kind="道の駅" aria-pressed="false">道の駅<span class="count" data-kind-count="道の駅"></span></button>
-        <button type="button" class="chip" data-kind="観光施設" aria-pressed="false">観光施設<span class="count" data-kind-count="観光施設"></span></button>
-        <button type="button" class="chip" data-kind="郵便局" aria-pressed="false">郵便局（風景印）<span class="count" data-kind-count="郵便局"></span></button>
+    <details class="tree-panel" id="memorialDetails">
+      <summary class="tree-summary">
+        <span class="tree-title"><svg class="icon" aria-hidden="true"><use href="#i-stamp"/></svg><span>設置場所一覧</span></span>
+        <span class="tree-meta" id="memorialSummaryMeta">件数を確認中</span>
+        <svg class="icon tree-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+      </summary>
+      <p class="result-summary" id="memorialSummary" aria-live="polite"></p>
+      <p class="note">印影画像は転載していません。設置場所と時間のみを掲載し、他の駅・道の駅・観光施設・郵便局（風景印）などは公式に確認できたものから順次追加します。都道府県フィルタと連動します。設置状況は変わることがあるため、出かける前に公式情報でご確認ください。キーワード検索はこの一覧にも反映されます。</p>
+      <div class="filter-group" role="group" aria-label="種別で絞り込む">
+        <span>種別</span>
+        <div class="chip-row" id="kindChips">
+          <button type="button" class="chip" data-kind="all" aria-pressed="true">すべて<span class="count" data-kind-count="all"></span></button>
+          <button type="button" class="chip" data-kind="駅" aria-pressed="false">駅<span class="count" data-kind-count="駅"></span></button>
+          <button type="button" class="chip" data-kind="道の駅" aria-pressed="false">道の駅<span class="count" data-kind-count="道の駅"></span></button>
+          <button type="button" class="chip" data-kind="観光施設" aria-pressed="false">観光施設<span class="count" data-kind-count="観光施設"></span></button>
+          <button type="button" class="chip" data-kind="郵便局" aria-pressed="false">郵便局（風景印）<span class="count" data-kind-count="郵便局"></span></button>
+        </div>
       </div>
-    </div>
-    <div class="memorial-grid" id="memorialGrid"></div>
-    <div class="empty" id="memorialEmpty" role="status"></div>
+      <div class="memorial-grid" id="memorialGrid"></div>
+      <div class="load-more" id="memorialLoadMore" hidden>
+        <p id="memorialLoadMoreText" tabindex="-1"></p>
+        <button type="button" class="btn-navy" id="memorialLoadMoreBtn">さらに表示</button>
+      </div>
+      <div class="empty" id="memorialEmpty" role="status"></div>
+    </details>
   </section>
 
   <section class="block" id="opendata" aria-labelledby="opendataHeading">
@@ -1059,7 +1174,12 @@ footer.site nav a{color:#eef3ee;font-weight:600}
       <h2 id="opendataHeading">オープンデータ</h2>
       <span class="sub">掲載データをCSVでダウンロードできます</span>
     </div>
-    <div class="opendata">
+    <details class="opendata tree-details" id="opendataDetails">
+      <summary class="tree-summary">
+        <span class="tree-title"><svg class="icon" aria-hidden="true"><use href="#i-database"/></svg><span>CSVダウンロードと利用条件</span></span>
+        <span class="tree-meta" id="opendataSummaryMeta">CSV 3ファイル</span>
+        <svg class="icon tree-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+      </summary>
       <p style="margin-top:0">企画・スポット・記念スタンプの一覧を、機械可読なCSV形式で公開しています。全国版と都道府県別の両方をダウンロードできます。自治体・観光協会の情報発信、アプリ開発、研究などへの二次利用を歓迎します。</p>
       <div class="csv-scope">
         <div class="field">
@@ -1102,8 +1222,12 @@ footer.site nav a{color:#eef3ee;font-weight:600}
         <dt>文字コード</dt>
         <dd>UTF-8（BOM付き）。Excelでそのまま開けます。</dd>
       </dl>
-      <div class="col-defs">
-        <h3>CSVの項目定義</h3>
+      <details class="col-defs" id="colDefsDetails">
+        <summary class="tree-summary">
+          <h3 class="tree-title"><span>CSVの項目定義</span></h3>
+          <span class="tree-meta">3ファイルの列と説明</span>
+          <svg class="icon tree-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </summary>
         <table>
           <thead><tr><th>ファイル</th><th>カラム（列）</th><th>説明</th></tr></thead>
           <tbody>
@@ -1113,8 +1237,8 @@ footer.site nav a{color:#eef3ee;font-weight:600}
           </tbody>
         </table>
         <p class="note">最終確認日は、その企画・設置場所を公式発表で最後に確認した日です。自動更新では、この日付と件数が更新のたびに書き換わります。</p>
-      </div>
-    </div>
+      </details>
+    </details>
   </section>
 
   <section class="block" id="about" aria-labelledby="aboutHeading">
@@ -1122,7 +1246,12 @@ footer.site nav a{color:#eef3ee;font-weight:600}
       <h2 id="aboutHeading">ペタペタ日本について</h2>
       <span class="sub">全国のスタンプラリーと記念スタンプを、ひとつの場所で探せる情報サイトです</span>
     </div>
-    <div class="about-panel">
+    <details class="about-panel tree-details" id="aboutDetails">
+      <summary class="tree-summary">
+        <span class="tree-title"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>掲載方針と件数</span></span>
+        <span class="tree-meta" id="aboutSummaryMeta">企画80件・スポット532件・記念22か所</span>
+        <svg class="icon tree-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+      </summary>
       <p>ペタペタ日本は、全国のスタンプラリーと常設の記念スタンプを横断して探せる情報サイトです。自治体・鉄道会社・観光協会・主催者などが告知する企画を、都道府県、キーワード、参加方法、締切、地図から探せます。</p>
       <p>掲載情報は公式発表で確認できたものに限っています。各企画には参加前の最終確認に使える公式リンクを付け、記念スタンプは設置場所と押せる時間を中心に掲載しています。</p>
       <dl class="about-facts" aria-label="掲載データの件数と最終確認日">
@@ -1132,7 +1261,7 @@ footer.site nav a{color:#eef3ee;font-weight:600}
         <div><dt>最終確認日</dt><dd data-updated-date>2026年12月15日</dd></div>
       </dl>
       <p class="note" style="margin-top:14px">スポット情報の件数には、個別スポットが未収録の企画をまとめた集約行も含まれます。</p>
-    </div>
+    </details>
   </section>
 
   <section class="block" id="faq" aria-labelledby="faqHeading">
@@ -1141,26 +1270,41 @@ footer.site nav a{color:#eef3ee;font-weight:600}
       <span class="sub">スタンプラリーと記念スタンプ、掲載情報とCSVについて</span>
     </div>
     <div class="faq-grid">
-      <article class="faq-item">
-        <h3>スタンプラリーとは何ですか？</h3>
+      <details class="faq-item">
+        <summary class="tree-summary">
+          <h3 class="tree-title"><span>スタンプラリーとは何ですか？</span></h3>
+          <svg class="icon tree-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </summary>
         <p>スタンプラリーは、決められたスポットを巡ってスタンプを集める周遊企画です。紙の台紙に押す方式と、スマートフォンのアプリやWebサイトで集めるデジタル方式があり、集めた数に応じて景品や特典が用意されることもあります。</p>
-      </article>
-      <article class="faq-item">
-        <h3>参加費はかかりますか？</h3>
+      </details>
+      <details class="faq-item">
+        <summary class="tree-summary">
+          <h3 class="tree-title"><span>参加費はかかりますか？</span></h3>
+          <svg class="icon tree-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </summary>
         <p>参加費は企画ごとに異なります。無料の企画も多くありますが、台紙代・入館料・交通費・購入条件などがかかる場合もあるため、参加前に各企画の公式ページで参加条件をご確認ください。</p>
-      </article>
-      <article class="faq-item">
-        <h3>記念スタンプはどこで押せますか？</h3>
+      </details>
+      <details class="faq-item">
+        <summary class="tree-summary">
+          <h3 class="tree-title"><span>記念スタンプはどこで押せますか？</span></h3>
+          <svg class="icon tree-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </summary>
         <p>記念スタンプは、駅・道の駅・観光案内所・観光施設・郵便局などに設置されています。設置場所や押せる時間は施設ごとに異なり、変更・撤去されることもあるため、出かける前に公式情報でご確認ください。</p>
-      </article>
-      <article class="faq-item">
-        <h3>掲載情報はどのように確認していますか？</h3>
+      </details>
+      <details class="faq-item">
+        <summary class="tree-summary">
+          <h3 class="tree-title"><span>掲載情報はどのように確認していますか？</span></h3>
+          <svg class="icon tree-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </summary>
         <p>ペタペタ日本は、自治体・鉄道会社・観光協会・主催者などの公式発表で確認できた企画と設置場所だけを掲載しています。最終確認日は<span data-updated-date>2026年12月15日</span>です。期間やスポットは変更される場合があるため、参加前に公式ページで最新情報をご確認ください。</p>
-      </article>
-      <article class="faq-item">
-        <h3>CSVオープンデータはどのように利用できますか？</h3>
+      </details>
+      <details class="faq-item">
+        <summary class="tree-summary">
+          <h3 class="tree-title"><span>CSVオープンデータはどのように利用できますか？</span></h3>
+          <svg class="icon tree-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </summary>
         <p>企画一覧・スポット一覧・記念スタンプ一覧の<a href="#opendata">CSVをダウンロード</a>できます。企画名、都道府県、参加方法、開始日・終了日、公式URL、住所、設置時間、最終確認日などを収録し、ライセンスはCC BY 4.0（想定）です。利用時は出典として「ペタペタ日本」を明記してください。</p>
-      </article>
+      </details>
     </div>
   </section>
 
@@ -1724,6 +1868,13 @@ function buildConditions(ev){
 /* ---------- state ---------- */
 var state = { q:"", pref:"", type:"all", period:"all", sort:"deadline", favOnly:false, overlapOnly:false, kind:"all", openOnly:false };
 var favorites = new Set();
+/* Long lists reveal in steps; items stay in the DOM for print / find. */
+var narrowViewport = window.matchMedia("(max-width:760px)").matches;
+var EVENT_PAGE_SIZE = narrowViewport ? 6 : 12;
+var MEMORIAL_PAGE_SIZE = narrowViewport ? 6 : 8;
+var NEAR_PAGE_SIZE = narrowViewport ? 10 : 20;
+var eventVisibleLimit = EVENT_PAGE_SIZE, memorialVisibleLimit = MEMORIAL_PAGE_SIZE, nearVisibleLimit = NEAR_PAGE_SIZE;
+var eventFilterSignature = "", memorialFilterSignature = "", nearFilterSignature = "";
 
 /* ---------- visited record (browser-local only) ---------- */
 var VISITED_KEY = "stamp-rally-visited-v1";
@@ -1833,6 +1984,30 @@ function fmtKm(km){return km<1?Math.round(km*1000)+" m":(Math.round(km*10)/10)+"
 function scrollToEl(el){
   if(!el)return;
   el.scrollIntoView({behavior:reducedMotion?"auto":"smooth",block:"start"});
+}
+/* Sections whose body is a tree: following a link/button to one opens it,
+   so navigation never lands on a closed box the user just asked for. */
+var SECTION_DETAILS = {overlap:"overlapDetails",memorial:"memorialDetails",opendata:"opendataDetails",about:"aboutDetails"};
+function openSectionDetails(id){
+  var detailsId = SECTION_DETAILS[id];
+  var el = detailsId ? document.getElementById(detailsId) : null;
+  if(el) el.open = true;
+  return el;
+}
+function updateLoadMore(prefix,total,visible,pageSize,unit){
+  var wrap = $("#"+prefix+"LoadMore"), text = $("#"+prefix+"LoadMoreText"), btn = $("#"+prefix+"LoadMoreBtn");
+  if(!wrap || !text || !btn) return;
+  if(total <= pageSize){ wrap.hidden = true; return; }
+  wrap.hidden = false;
+  var remaining = total - visible;
+  if(remaining > 0){
+    text.textContent = visible+" / "+total+unit+"を表示中。残り"+remaining+unit+"あります。";
+    btn.hidden = false;
+    btn.textContent = "さらに"+Math.min(pageSize,remaining)+unit+"表示";
+  }else{
+    text.textContent = "該当する"+total+unit+"をすべて表示しています。";
+    btn.hidden = true;
+  }
 }
 var toastTimer=null;
 function toast(msg){
@@ -1984,7 +2159,7 @@ function progressHtml(ev){
 }
 var recordResetArmed = false;
 function renderRecord(){
-  var el = $("#recordStrip");
+  var el = $("#recordBody");
   if(!el) return;
   var rallyDone = 0, rallyTotal = 0;
   EVENTS.forEach(function(ev){
@@ -2006,11 +2181,12 @@ function renderRecord(){
     actions = '<button type="button" class="btn-danger-ghost" data-record-reset'+(total===0?" disabled":"")+">"
       +icon("x","sm")+"記録をリセット</button>";
   }
-  el.innerHTML = '<span class="r-title">'+icon("check")+"わたしの記録</span>"
-    +'<span class="r-count">回ったスポット 合計 <b>'+total+"か所</b>（ラリー "+rallyDone+"/"+rallyTotal+"か所・記念スタンプ "+memDone+"/"+MEMORIAL.length+"か所）</span>"
+  var summaryMeta = $("#recordSummaryMeta");
+  if(summaryMeta) summaryMeta.textContent = "回ったスポット 合計"+total+"か所";
+  el.innerHTML = '<span class="r-count">回ったスポット 合計 <b>'+total+"か所</b>（ラリー "+rallyDone+"/"+rallyTotal+"か所・記念スタンプ "+memDone+"/"+MEMORIAL.length+"か所）</span>"
     +'<span class="r-per">'+per+"</span>"
     +'<span class="r-actions">'+actions+"</span>"
-    +'<p class="r-note">企画の詳細画面や下の一石二鳥スポット一覧で「回った」を付けると進捗が表示されます。記録はこのブラウザ内にのみ保存され、アカウント登録は不要です。機種変更やブラウザのデータ削除で消えます。</p>';
+    +'<p class="r-note">企画の詳細画面や、一石二鳥スポット一覧を開いて「回った」を付けると進捗が表示されます。記録はこのブラウザ内にのみ保存され、アカウント登録は不要です。機種変更やブラウザのデータ削除で消えます。</p>';
 }
 function updateVisitedUI(){
   $$("[data-visited]").forEach(function(btn){
@@ -2093,15 +2269,18 @@ function favButton(ev,extraCls){
 }
 function renderEvents(){
   var list=filteredEvents();
+  var signature=[state.q,state.pref,state.type,state.period,state.sort,state.favOnly,state.overlapOnly,state.openOnly].join("|");
+  if(signature!==eventFilterSignature){eventFilterSignature=signature;eventVisibleLimit=EVENT_PAGE_SIZE;}
+  var visibleCount=Math.min(eventVisibleLimit,list.length);
   var cardsEl=$("#eventCards"), emptyEl=$("#eventEmpty");
-  cardsEl.innerHTML=list.map(function(ev){
+  cardsEl.innerHTML=list.map(function(ev,index){
     var u=urgency(ev);
     var overlaps=eventOverlapClusters(ev);
     var overlapChip=overlaps.length
       ? '<button type="button" class="overlap-chip-btn" data-goto-overlap aria-label="'+esc(ev.short||ev.title)+'には重なっているスポットが'+overlaps.length+'か所あります。一石二鳥スポット一覧へ移動">'
         +icon("layers")+esc(overlapBadgeLabel(overlaps[0]))+" "+overlaps.length+"か所（"+esc(overlaps.map(function(c){return c.label;}).join("・"))+"）</button>"
       : "";
-    return '<article class="card" data-id="'+ev.id+'">'
+    return '<article class="card'+(index>=eventVisibleLimit?" list-overflow":"")+'" data-id="'+ev.id+'">'
       +'<div class="deadline-strip '+u.cls+'">'
       +'<span class="days">'+esc(u.days)+"</span>"
       +'<span class="when"><b>締切 '+fmtDate(ev.end)+(ev.endNote?"（"+esc(ev.endNote)+"）":"")+"</b>"
@@ -2152,9 +2331,13 @@ function renderEvents(){
   }
 
   var conds=activeConditions();
-  $("#resultSummary").innerHTML=(state.pref?esc(state.pref)+"の企画":"全国の企画")+" 全"+EVENTS.length+"企画中 <b>"+list.length+"件</b>を表示中"
+  $("#resultSummary").innerHTML=(state.pref?esc(state.pref)+"の企画":"全国の企画")+" 全"+EVENTS.length+"企画中 "
+    +(visibleCount<list.length
+      ? "該当<b>"+list.length+"件</b>のうち"+visibleCount+"件を表示中"
+      : "<b>"+list.length+"件</b>を表示中")
     +(conds.length?"（条件："+conds.map(function(c){return esc(c.label);}).join("、")+"）":"")
     +"。並び順は"+esc($("#sortSelect").selectedOptions[0].textContent)+"です。";
+  updateLoadMore("event",list.length,visibleCount,EVENT_PAGE_SIZE,"件");
   $("#favCount").textContent=favorites.size;
   return list;
 }
@@ -2162,12 +2345,15 @@ function renderEvents(){
 /* ---------- render: memorial ---------- */
 function renderMemorial(){
   var list=filteredMemorial();
+  var signature=[state.q,state.pref,state.kind,state.openOnly].join("|");
+  if(signature!==memorialFilterSignature){memorialFilterSignature=signature;memorialVisibleLimit=MEMORIAL_PAGE_SIZE;}
+  var visibleCount=Math.min(memorialVisibleLimit,list.length);
   var grid=$("#memorialGrid"), emptyEl=$("#memorialEmpty");
-  grid.innerHTML=list.map(function(m){
+  grid.innerHTML=list.map(function(m,index){
     var kindCls=m.kind==="駅"?"kind kind-station":"kind";
     var cluster=OVERLAP_BY_KEY[memorialKey(m)];
     var occ=cluster?cluster.occurrences.filter(function(o){return o.key===memorialKey(m);})[0]:null;
-    return '<article class="mem-card'+(visited.has(memorialKey(m))?" is-visited":"")+'">'
+    return '<article class="mem-card'+(visited.has(memorialKey(m))?" is-visited":"")+(index>=memorialVisibleLimit?" list-overflow":"")+'">'
       +'<div class="mem-top"><span class="'+kindCls+'">'+esc(m.kind)+"</span>"
       +'<span class="meta-chip">'+icon("pin")+esc(m.pref)+"</span>"
       +(cluster?'<span class="overlap-badge">'+icon("layers")+esc(overlapBadgeLabel(cluster))+"</span>":"")
@@ -2198,9 +2384,16 @@ function renderMemorial(){
       +"<p>現在掲載中なのは全国"+MEMORIAL.length+"か所です。公式に確認できた設置場所から順次追加します。架空の設置場所は掲載しません。</p>"
       +'<div class="btn-row"><button type="button" class="btn-navy" data-empty-action="memorial-clear">種別・キーワードをクリア</button></div>';
   }
-  $("#memorialSummary").innerHTML=(state.pref?esc(state.pref):"全国")+" 全"+MEMORIAL.length+"か所中 <b>"+list.length+"か所</b>を表示中"
+  $("#memorialSummary").innerHTML=(state.pref?esc(state.pref):"全国")+" 全"+MEMORIAL.length+"か所中 "
+    +(visibleCount<list.length
+      ? "該当<b>"+list.length+"か所</b>のうち"+visibleCount+"か所を表示中"
+      : "<b>"+list.length+"か所</b>を表示中")
     +(state.kind!=="all"?"（種別："+esc(state.kind)+"）":"")
     +(state.q.trim()?"（キーワード：「"+esc(state.q.trim())+"」）":"")+"。";
+  var memorialMeta=$("#memorialSummaryMeta");
+  if(memorialMeta)memorialMeta.textContent=(state.pref?state.pref:"全国")+" "+list.length+"か所"
+    +((state.kind!=="all"||state.q.trim()||state.openOnly)?"・絞り込み中":"");
+  updateLoadMore("memorial",list.length,visibleCount,MEMORIAL_PAGE_SIZE,"か所");
   return list;
 }
 
@@ -2232,6 +2425,10 @@ function renderOverlap(){
       +'<ul class="occ-list">'+occs+"</ul></article>";
   }).join("");
   grid.style.display=OVERLAP_CLUSTERS.length?"":"none";
+  var overlapMeta=$("#overlapSummaryMeta");
+  if(overlapMeta)overlapMeta.textContent=OVERLAP_CLUSTERS.length
+    ? OVERLAP_CLUSTERS.length+"か所（"+OVERLAP_CLUSTERS.slice(0,2).map(function(c){return c.label;}).join("・")+(OVERLAP_CLUSTERS.length>2?"ほか":"")+"）"
+    : "現在のデータでは0か所";
   if(OVERLAP_CLUSTERS.length){
     emptyEl.className="empty";emptyEl.innerHTML="";
     $("#overlapSummary").innerHTML="現在の掲載データで重なっている場所は <b>"+OVERLAP_CLUSTERS.length+"か所</b>（"
@@ -2296,6 +2493,22 @@ function syncControls(){
   $$(".pref").forEach(function(b){
     b.setAttribute("aria-pressed",b.getAttribute("data-pref")===state.pref?"true":"false");
   });
+  var detailConds=[];
+  if(state.type!=="all")detailConds.push(TYPE_LABELS[state.type]);
+  if(state.period!=="all")detailConds.push(PERIOD_LABELS[state.period]);
+  if(state.favOnly)detailConds.push("気になるだけ");
+  if(state.overlapOnly)detailConds.push("重なりのある企画だけ");
+  if(state.openOnly)detailConds.push("今開いてるものだけ");
+  var filterMeta=$("#filterSummaryMeta");
+  if(filterMeta)filterMeta.textContent=detailConds.length?detailConds.length+"件の条件を適用中":"条件は未設定";
+  $$(".region-tree").forEach(function(tree){
+    var entry=REGIONS.filter(function(r){return r[0]===tree.getAttribute("data-region");})[0];
+    if(!entry)return;
+    var covered=entry[1].filter(function(p){return prefEventCount(p)>0||prefMemorialCount(p)>0;}).length;
+    var meta=tree.querySelector("[data-region-meta]");
+    if(meta)meta.textContent=(state.pref&&entry[1].indexOf(state.pref)!==-1?state.pref+"を選択中・":"")
+      +"掲載中 "+covered+"/"+entry[1].length+"県";
+  });
   var csvScopeEl=$("#csvScope");
   if(csvScopeEl && document.activeElement!==csvScopeEl) csvScopeEl.value=state.pref;
   updateCsvCounts();
@@ -2312,10 +2525,12 @@ function renderHighlights(){
   var soonEl=$("#soonList"), newEl=$("#newList");
   if(!soonEl||!newEl)return;
   var base=EVENTS.filter(function(ev){return eventInPref(ev,state.pref);});
-  var soon=base.filter(function(ev){var d=daysLeft(ev.end);return d>=0&&d<=30&&daysLeft(ev.start)<=0;})
-    .sort(function(a,b){return a.end<b.end?-1:1;}).slice(0,5);
-  var fresh=base.filter(function(ev){var d=daysLeft(ev.start);return d>=-30;})
-    .sort(function(a,b){return a.start>b.start?-1:1;}).slice(0,5);
+  var soonAll=base.filter(function(ev){var d=daysLeft(ev.end);return d>=0&&d<=30&&daysLeft(ev.start)<=0;})
+    .sort(function(a,b){return a.end<b.end?-1:1;});
+  var soon=soonAll.slice(0,5);
+  var freshAll=base.filter(function(ev){var d=daysLeft(ev.start);return d>=-30;})
+    .sort(function(a,b){return a.start>b.start?-1:1;});
+  var fresh=freshAll.slice(0,5);
   function item(ev,meta,days){
     return '<li><button type="button" class="highlight-item" data-open="'+ev.id+'" aria-label="'+esc(ev.title)+'の詳細を開く">'
       +badge(ev.type,ev.typeLabel)+"<b>"+esc(ev.short||ev.title)+"</b>"
@@ -2329,6 +2544,20 @@ function renderHighlights(){
     var d=daysLeft(ev.start);
     return item(ev,fmtDate(ev.start)+"開始",d>0?("あと"+d+"日で開始"):"開催中");
   }).join(""):'<li class="highlight-empty">'+(state.pref?esc(state.pref)+"では":"")+"直近30日に開始した・まもなく開始する企画はありません。</li>";
+  var soonMeta=$("#soonSummaryMeta"), newMeta=$("#newSummaryMeta");
+  if(soonMeta)soonMeta.textContent=soonAll.length
+    ? soonAll.length+"件・いちばん近い締切は"+urgency(soonAll[0]).days
+    : "該当なし";
+  if(newMeta)newMeta.textContent=freshAll.length?freshAll.length+"件":"該当なし";
+  var soonNote=$("#soonNote"), newNote=$("#newNote");
+  if(soonNote){
+    soonNote.hidden=soonAll.length<=5;
+    soonNote.textContent=soonAll.length>5?"締切が近い順に5件まで表示しています（全"+soonAll.length+"件）。":"";
+  }
+  if(newNote){
+    newNote.hidden=freshAll.length<=5;
+    newNote.textContent=freshAll.length>5?"開始が新しい順に5件まで表示しています（全"+freshAll.length+"件）。":"";
+  }
   $("#highlightsSub").textContent=state.pref
     ? state.pref+"の企画で表示中。全国に戻すには都道府県フィルタを解除してください"
     : "全国横断で表示中。都道府県を選ぶと、その県の企画に切り替わります";
@@ -2477,7 +2706,12 @@ function buildPrefectures(){
   var area=$("#prefArea");
   area.innerHTML='<div class="prefs" style="margin-bottom:6px"><button type="button" class="pref" data-pref="" aria-pressed="true">全国（すべての都道府県）<span class="count">企画'+EVENTS.length+"件</span></button></div>"
     +REGIONS.map(function(r){
-    return '<h3 class="region">'+esc(r[0])+'</h3><div class="prefs">'
+    var covered=r[1].filter(function(p){return prefEventCount(p)>0||prefMemorialCount(p)>0;}).length;
+    return '<details class="region-tree" data-region="'+esc(r[0])+'">'
+      +'<summary class="tree-summary"><h3 class="tree-title region"><span>'+esc(r[0])+'</span></h3>'
+      +'<span class="tree-meta" data-region-meta>掲載中 '+covered+"/"+r[1].length+'県</span>'
+      +icon("chevron","tree-chevron")+"</summary>"
+      +'<div class="prefs">'
       +r[1].map(function(p){
         var ec=prefEventCount(p), mc=prefMemorialCount(p);
         if(ec>0||mc>0){
@@ -2485,7 +2719,7 @@ function buildPrefectures(){
             +'<span class="count">企画'+ec+"件・記念"+mc+"か所</span></button>";
         }
         return '<button type="button" class="pref soon" data-pref="'+esc(p)+'" aria-pressed="false">'+esc(p)+"<small>未掲載</small></button>";
-      }).join("")+"</div>";
+      }).join("")+"</div></details>";
   }).join("");
   var options='<option value="">すべての都道府県（全国）</option>'
     +REGIONS.map(function(r){
@@ -2502,7 +2736,9 @@ function buildPrefectures(){
     }).join("");
   $("#csvScope").innerHTML=csvOptions;
   var cov=coveredPrefs();
-  $("#prefSummary").innerHTML="データ掲載中は <b>"+cov.length+"都道府県</b>（"+esc(cov.join("・"))+"）。未掲載の県は、公式に確認できた企画が入り次第ここに表示されます。";
+  $("#prefSummary").innerHTML="データ掲載中は <b>"+cov.length+"都道府県</b>"
+    +(cov.length<ALL_PREFS.length?"（"+esc(cov.join("・"))+"）":"")
+    +"。地方区分を開くと、県ごとの企画・記念スタンプ件数が見られます。未掲載の県は、公式に確認できた企画が入り次第ここに表示されます。";
 }
 $("#prefArea").addEventListener("click",function(e){
   var btn=e.target.closest("[data-pref]");
@@ -2529,7 +2765,7 @@ $("#clearToolbarSearch").addEventListener("click",function(){state.q="";renderAl
 $("#searchForm").addEventListener("submit",function(e){
   e.preventDefault();
   var evCount=filteredEvents().length, memCount=filteredMemorial().length;
-  if(evCount===0 && memCount>0)scrollToEl($("#memorial"));
+  if(evCount===0 && memCount>0){openSectionDetails("memorial");scrollToEl($("#memorial"));}
   else scrollToEl($("#rallies"));
 });
 function onPrefChange(value){state.pref=value;renderAll();}
@@ -2592,7 +2828,7 @@ document.addEventListener("click",function(e){
     toast("回った記録をすべて消去しました");
     return;
   }
-  if(e.target.closest("[data-goto-overlap]")){scrollToEl($("#overlap"));return;}
+  if(e.target.closest("[data-goto-overlap]")){openSectionDetails("overlap");scrollToEl($("#overlap"));return;}
   var emptyBtn=e.target.closest("[data-empty-action]");
   if(emptyBtn){
     var action=emptyBtn.getAttribute("data-empty-action");
@@ -2624,8 +2860,10 @@ $$("[data-purpose]").forEach(function(btn){
     }else if(purpose==="travel"){
       scrollToEl($("#prefectures"));
     }else if(purpose==="memorial"){
+      openSectionDetails("memorial");
       scrollToEl($("#memorial"));
     }else if(purpose==="data"){
+      openSectionDetails("opendata");
       scrollToEl($("#opendata"));
     }
   });
@@ -2655,6 +2893,8 @@ function updateCsvCounts(){
   if(note)note.textContent=pref
     ? pref+"のデータだけをダウンロードします。企画"+evs.length+"件・スポット"+spotRows+"件・記念スタンプ"+mems.length+"か所。"
     : "全国"+coveredPrefs().length+"都道府県のデータをダウンロードします。企画"+evs.length+"件・スポット"+spotRows+"件・記念スタンプ"+mems.length+"か所。";
+  var opendataMeta=$("#opendataSummaryMeta");
+  if(opendataMeta)opendataMeta.textContent="CSV 3ファイル・企画"+evs.length+"件・スポット"+spotRows+"件・記念"+mems.length+"か所";
 }
 var CSV_BUILDERS={
   events:function(){
@@ -2752,15 +2992,22 @@ function renderMap(){
   var listEl=$("#nearList"), sumEl=$("#mapSummary"), mapEl=$("#map");
   if(!listEl||!mapEl)return;
   var pts=visibleMapPoints();
+  var signature=[state.q,state.pref,state.openOnly,nearBase?nearBase.label+"|"+nearBase.lat+"|"+nearBase.lng:""].join("|");
+  if(signature!==nearFilterSignature){nearFilterSignature=signature;nearVisibleLimit=NEAR_PAGE_SIZE;}
+  var visibleCount=Math.min(nearVisibleLimit,pts.length);
   var now=new Date();
-  sumEl.innerHTML=(state.pref?esc(state.pref)+"のスポット ":"全国のスポット ")+(nearBase?esc(nearBase.label)+"から近い順に ":"")+"<b>"+pts.length+"か所</b>を表示中"
+  sumEl.innerHTML=(state.pref?esc(state.pref)+"のスポット ":"全国のスポット ")+(nearBase?esc(nearBase.label)+"から近い順に ":"")+"<b>"+pts.length+"か所</b>を地図に表示中"
     +(state.openOnly?"（今開いてるものだけ・"+now.getHours()+":"+("0"+now.getMinutes()).slice(-2)+"時点、時間不明は除外）":"")
+    +(visibleCount<pts.length?"。下の一覧は"+visibleCount+"か所まで表示しています":"")
     +"。ピンをタップすると詳細が出ます。";
-  listEl.innerHTML=pts.map(function(pt){
+  var nearMeta=$("#nearSummaryMeta");
+  if(nearMeta)nearMeta.textContent=pts.length+"か所"+(nearBase?"・"+nearBase.label+"から近い順":"");
+  updateLoadMore("near",pts.length,visibleCount,NEAR_PAGE_SIZE,"か所");
+  listEl.innerHTML=pts.map(function(pt,index){
     var action=pt.kind==="event"
       ? '<button type="button" class="action-btn" data-open="'+pt.eventId+'">企画の詳細'+icon("chevron","sm")+"</button>"
       : '<a class="action-btn" href="#memorial">記念スタンプ一覧へ'+icon("chevron","sm")+"</a>";
-    return '<li class="near-item"><span class="src"><span class="pin-dot pin-'+pt.type+(pt.overlap?" pin-overlap":"")+'" aria-hidden="true">'+pt.mark+"</span> "
+    return '<li class="near-item'+(index>=nearVisibleLimit?" list-overflow":"")+'"><span class="src"><span class="pin-dot pin-'+pt.type+(pt.overlap?" pin-overlap":"")+'" aria-hidden="true">'+pt.mark+"</span> "
       +esc(pt.source)+(pt.overlap?' <span class="overlap-badge">'+icon("layers")+"重なり</span>":"")+"</span>"
       +"<b>"+esc(pt.name)+"</b>"
       +(pt.address?'<span class="src">'+esc(pt.address)+"</span>":"")
@@ -2815,6 +3062,8 @@ function renderMap(){
 }
 function setNearBase(lat,lng,label){
   nearBase={lat:lat,lng:lng,label:label};
+  var nearDetails=$("#nearDetails");
+  if(nearDetails)nearDetails.open=true;
   renderMap();
   toast(label+"から近い順に並び替えました");
 }
@@ -2882,6 +3131,49 @@ document.addEventListener("click",function(e){
   }
 });
 
+/* ---------- tree navigation / load more / print ---------- */
+document.addEventListener("click",function(e){
+  var link=e.target.closest('a[href^="#"]');
+  if(!link)return;
+  openSectionDetails(link.getAttribute("href").slice(1));
+});
+function bindLoadMore(prefix,pageSize,getLimit,setLimit,render){
+  var btn=$("#"+prefix+"LoadMoreBtn");
+  if(!btn)return;
+  btn.addEventListener("click",function(){
+    setLimit(getLimit()+pageSize);
+    render();
+    if(btn.hidden){
+      var text=$("#"+prefix+"LoadMoreText");
+      if(text)text.focus({preventScroll:true});
+    }
+  });
+}
+bindLoadMore("event",EVENT_PAGE_SIZE,function(){return eventVisibleLimit;},function(v){eventVisibleLimit=v;},renderEvents);
+bindLoadMore("memorial",MEMORIAL_PAGE_SIZE,function(){return memorialVisibleLimit;},function(v){memorialVisibleLimit=v;},renderMemorial);
+bindLoadMore("near",NEAR_PAGE_SIZE,function(){return nearVisibleLimit;},function(v){nearVisibleLimit=v;},renderMap);
+var printState=null;
+window.addEventListener("beforeprint",function(){
+  printState={
+    details:$$("details").map(function(d){return d.open;}),
+    eventLimit:eventVisibleLimit,
+    memorialLimit:memorialVisibleLimit,
+    nearLimit:nearVisibleLimit
+  };
+  $$("details").forEach(function(d){d.open=true;});
+  eventVisibleLimit=Infinity;memorialVisibleLimit=Infinity;nearVisibleLimit=Infinity;
+  renderEvents();renderMemorial();renderMap();
+});
+window.addEventListener("afterprint",function(){
+  if(!printState)return;
+  $$("details").forEach(function(d,i){d.open=!!printState.details[i];});
+  eventVisibleLimit=printState.eventLimit;
+  memorialVisibleLimit=printState.memorialLimit;
+  nearVisibleLimit=printState.nearLimit;
+  printState=null;
+  renderEvents();renderMemorial();renderMap();
+});
+
 /* ---------- init ---------- */
 function init(){
   buildPrefectures();
@@ -2893,6 +3185,8 @@ function init(){
   $("#aboutEvents").textContent=EVENTS.length+"件";
   $("#aboutSpots").textContent=spotRows+"件";
   $("#aboutMemorial").textContent=MEMORIAL.length+"か所";
+  var aboutMeta=$("#aboutSummaryMeta");
+  if(aboutMeta)aboutMeta.textContent="企画"+EVENTS.length+"件・スポット"+spotRows+"件・記念"+MEMORIAL.length+"か所";
   $("#statPrefs").textContent=coveredPrefs().length+" / 47";
   var trustPrefs=$("#trustPrefs"); if(trustPrefs)trustPrefs.textContent=coveredPrefs().length;
   updateCsvCounts();
@@ -2915,9 +3209,14 @@ function init(){
     if(el)el.textContent=k==="all"?MEMORIAL.length:MEMORIAL.filter(function(m){return m.kind===k;}).length;
   });
   renderAll();
+  var hashId=window.location.hash ? window.location.hash.slice(1) : "";
+  if(hashId && SECTION_DETAILS[hashId]){
+    openSectionDetails(hashId);
+    var target=document.getElementById(hashId);
+    if(target)requestAnimationFrame(function(){target.scrollIntoView({block:"start"});});
+  }
 }
 init();
 </script>
-<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ff79c2d0945048128911513e8033663a"}'></script>
-</body>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ff79c2d0945048128911513e8033663a"}'></script></body>
 </html>
