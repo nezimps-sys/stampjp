@@ -7,7 +7,7 @@
 
 ## 主要ページ
 - [全国のスタンプラリー開催中一覧](https://nezimps-sys.github.io/stampjp/ongoing/): 開催中80件を締切順に掲載
-- [締切間近のスタンプラリー](https://nezimps-sys.github.io/stampjp/ending-soon/): 30日以内に締切を迎える企画
+- [締切間近のスタンプラリー](https://nezimps-sys.github.io/stampjp/ending-soon/): 14日以内に締切を迎える企画
 - [記念スタンプ設置場所一覧](https://nezimps-sys.github.io/stampjp/memorial/): 駅・道の駅などの記念スタンプ22か所、都道府県別ページあり（北海道: https://nezimps-sys.github.io/stampjp/memorial/hokkaido/、東京都: https://nezimps-sys.github.io/stampjp/memorial/tokyo/、富山県: https://nezimps-sys.github.io/stampjp/memorial/toyama/、石川県: https://nezimps-sys.github.io/stampjp/memorial/ishikawa/、福井県: https://nezimps-sys.github.io/stampjp/memorial/fukui/、大阪府: https://nezimps-sys.github.io/stampjp/memorial/osaka/、兵庫県: https://nezimps-sys.github.io/stampjp/memorial/hyogo/、島根県: https://nezimps-sys.github.io/stampjp/memorial/shimane/、山口県: https://nezimps-sys.github.io/stampjp/memorial/yamaguchi/、福岡県: https://nezimps-sys.github.io/stampjp/memorial/fukuoka/、熊本県: https://nezimps-sys.github.io/stampjp/memorial/kumamoto/）
 - [デジタルスタンプラリー](https://nezimps-sys.github.io/stampjp/type/digital/)
 - [紙のスタンプラリー](https://nezimps-sys.github.io/stampjp/type/paper/)
