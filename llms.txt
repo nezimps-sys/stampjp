@@ -1,0 +1,68 @@
+# ペタペタ日本
+
+> 全国のスタンプラリー開催中一覧と記念スタンプ設置場所の情報サイト。自治体・鉄道会社・観光協会・主催者などの公式発表で確認できた企画だけを掲載し、毎週更新しています。掲載基準は原則として開催期間1週間以上で、スポットの場所が公式に確認できる企画です。
+
+最終確認日: 2026-12-22
+掲載件数: 企画89件（開催中80件・開催予定6件・終了3件）、記念スタンプ22か所
+
+## 主要ページ
+- [全国のスタンプラリー開催中一覧](https://nezimps-sys.github.io/stampjp/ongoing/): 開催中80件を締切順に掲載
+- [締切間近のスタンプラリー](https://nezimps-sys.github.io/stampjp/ending-soon/): 30日以内に締切を迎える企画
+- [デジタルスタンプラリー](https://nezimps-sys.github.io/stampjp/type/digital/)
+- [紙のスタンプラリー](https://nezimps-sys.github.io/stampjp/type/paper/)
+- [トップ（地図・検索・CSVダウンロード）](https://nezimps-sys.github.io/stampjp/)
+
+## 都道府県別ページ
+- [北海道のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/hokkaido/)
+- [青森県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/aomori/)
+- [岩手県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/iwate/)
+- [宮城県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/miyagi/)
+- [秋田県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/akita/)
+- [山形県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/yamagata/)
+- [福島県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/fukushima/)
+- [茨城県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/ibaraki/)
+- [栃木県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/tochigi/)
+- [群馬県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/gunma/)
+- [埼玉県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/saitama/)
+- [千葉県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/chiba/)
+- [東京都のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/tokyo/)
+- [神奈川県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/kanagawa/)
+- [新潟県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/niigata/)
+- [富山県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/toyama/)
+- [石川県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/ishikawa/)
+- [福井県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/fukui/)
+- [山梨県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/yamanashi/)
+- [長野県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/nagano/)
+- [岐阜県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/gifu/)
+- [静岡県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/shizuoka/)
+- [愛知県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/aichi/)
+- [三重県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/mie/)
+- [滋賀県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/shiga/)
+- [京都府のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/kyoto/)
+- [大阪府のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/osaka/)
+- [兵庫県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/hyogo/)
+- [奈良県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/nara/)
+- [和歌山県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/wakayama/)
+- [鳥取県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/tottori/)
+- [島根県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/shimane/)
+- [岡山県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/okayama/)
+- [広島県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/hiroshima/)
+- [山口県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/yamaguchi/)
+- [徳島県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/tokushima/)
+- [香川県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/kagawa/)
+- [愛媛県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/ehime/)
+- [高知県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/kochi/)
+- [福岡県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/fukuoka/)
+- [佐賀県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/saga/)
+- [長崎県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/nagasaki/)
+- [熊本県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/kumamoto/)
+- [大分県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/oita/)
+- [宮崎県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/miyazaki/)
+- [鹿児島県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/kagoshima/)
+- [沖縄県のスタンプラリー](https://nezimps-sys.github.io/stampjp/pref/okinawa/)
+
+## 企画ページ
+各企画の期間・スポット・参加方法・公式リンクは https://nezimps-sys.github.io/stampjp/event/{企画ID}/ に掲載しています。一覧は開催中ページから辿れます。
+
+## データ
+スポット一覧のCSVはトップページからダウンロードできます（CC BY 4.0想定、出典明記）。
